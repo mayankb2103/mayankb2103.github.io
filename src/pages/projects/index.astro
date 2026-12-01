@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { projects } from "../../data/resume";
+---
+
+<BaseLayout
+  title="Projects"
+  description="Case studies from Mayank Bansal across local-first finance, computer vision, and machine learning research."
+>
+  <section class="page-hero">
+    <div class="shell narrow">
+      <p class="eyebrow">Projects</p>
+      <h1>Work, decisions, and lessons</h1>
+      <p class="lede">
+        Selected case studies spanning production reliability, privacy-aware
+        product architecture, and research prototypes. Each page distinguishes
+        delivered outcomes from experiments and open work.
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="shell card-grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+</BaseLayout>

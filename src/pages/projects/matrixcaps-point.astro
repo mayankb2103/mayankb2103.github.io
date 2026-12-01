@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Matrix Capsules for Point Clouds"
+  description="An honest research case study of a TensorFlow capsule-network prototype for ModelNet40 point clouds."
+>
+  <article>
+    <header class="case-hero">
+      <div class="shell narrow">
+        <p class="eyebrow">Case study · Research prototype</p>
+        <h1>Matrix Capsules for Point Clouds</h1>
+        <p class="lede">
+          An open TensorFlow experiment exploring whether capsule-network
+          representations could improve 3D point-cloud classification.
+        </p>
+        <a
+          class="button secondary"
+          href="https://github.com/mayankb2103/matrixcaps_point"
+        >
+          View repository
+        </a>
+      </div>
+    </header>
+    <div class="shell case-layout">
+      <div class="case-body">
+        <section>
+          <p class="eyebrow">Question</p>
+          <h2>Can capsule ideas transfer to unordered 3D points?</h2>
+          <p>
+            The prototype applied a TensorFlow capsule-network implementation
+            to ModelNet40, using the repository as a working notebook for
+            architecture choices, training behavior, and unresolved questions.
+          </p>
+        </section>
+        <section>
+          <p class="eyebrow">Experiment</p>
+          <h2>Interrogate the training dynamics</h2>
+          <p>
+            The work examined learning-rate decay, point-sampling density,
+            spread-loss behavior, and the role of a parameter-heavy decoder.
+            Removing the decoder substantially reduced parameters but did not
+            produce a learning model.
+          </p>
+        </section>
+        <section>
+          <p class="eyebrow">Status</p>
+          <h2>A documented negative result</h2>
+          <p>
+            The repository explicitly records that the experiment stalled and
+            identifies further reading and alternative designs as next steps.
+            That transparency is the useful outcome: research prototypes should
+            preserve failed hypotheses as clearly as successful ones.
+          </p>
+        </section>
+      </div>
+      <aside class="case-aside">
+        <div><span>Stack</span><strong>TensorFlow, Python</strong></div>
+        <div><span>Dataset</span><strong>ModelNet40</strong></div>
+        <div><span>Status</span><strong>Exploratory, not production</strong></div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { profile } from "../data/resume";
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact Mayank Bansal about senior software engineering, platform, payments, reliability, and AI systems work."
+>
+  <section class="contact-section">
+    <div class="shell contact-grid">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h1>Let's discuss the hard part.</h1>
+        <p class="lede">
+          The best conversations start with a real constraint: a system that
+          must not fail silently, an integration with sharp edges, or a product
+          decision that needs engineering depth.
+        </p>
+        <a class="button primary" href={`mailto:${profile.email}`}>
+          Email {profile.name}
+        </a>
+      </div>
+      <aside class="contact-card">
+        <h2>Find me online</h2>
+        <ul>
+          <li>
+            <span>Email</span>
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          </li>
+          <li>
+            <span>GitHub</span>
+            <a href={profile.github}>@mayankb2103</a>
+          </li>
+          <li>
+            <span>LinkedIn</span>
+            <a href={profile.linkedin}>mayankb2103</a>
+          </li>
+        </ul>
+        <p class="privacy-note">
+          This site uses no contact-form processor, tracking pixel, or external
+          analytics. Email opens in your own mail client.
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

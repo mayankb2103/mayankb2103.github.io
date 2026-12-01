@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#24324a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="80" r="230" fill="#f7b267" opacity=".16"/>
+  <circle cx="106" cy="590" r="260" fill="#5bc0be" opacity=".12"/>
+  <text x="90" y="245" fill="#f7b267" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="5">SENIOR SOFTWARE ENGINEER</text>
+  <text x="90" y="345" fill="#f8fafc" font-family="Arial, sans-serif" font-size="76" font-weight="700">Mayank Bansal</text>
+  <text x="90" y="420" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="34">Reliable platforms, thoughtful systems, measurable outcomes.</text>
+</svg>

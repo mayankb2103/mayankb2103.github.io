@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="myFinance case study"
+  description="A privacy-safe case study of myFinance, a local-first household-finance system of record."
+>
+  <article>
+    <header class="case-hero">
+      <div class="shell narrow">
+        <p class="eyebrow">Case study · Local-first product system</p>
+        <h1>myFinance</h1>
+        <p class="lede">
+          A private household-finance system of record designed to combine
+          source evidence, preserve history, expose stale data, and never turn
+          missing evidence into a successful zero.
+        </p>
+        <a
+          class="button primary"
+          href="https://mayankb2103.github.io/myFinance-docs/"
+        >
+          View public project review
+        </a>
+      </div>
+    </header>
+
+    <div class="shell case-layout">
+      <div class="case-body">
+        <section>
+          <p class="eyebrow">Problem</p>
+          <h2>Trust is a data-model concern</h2>
+          <p>
+            Household finance data arrives from providers, statements, market
+            feeds, and manual sources on different schedules. A useful system
+            must preserve provenance and distinguish current, stale, blocked,
+            and unknown evidence instead of flattening everything into a
+            misleading number.
+          </p>
+        </section>
+        <section>
+          <p class="eyebrow">Approach</p>
+          <h2>Source-aware workflows with explicit boundaries</h2>
+          <ul class="feature-list">
+            <li>
+              Source-specific adapters decide whether their own cadence is due
+              before writing normalized evidence through atomic checkpoints.
+            </li>
+            <li>
+              Deterministic reconciliation rules avoid generic merging,
+              inferred ownership, and silent deletion.
+            </li>
+            <li>
+              A trusted daily close reports blocked, unknown, due, and current
+              checks with one clear next action.
+            </li>
+            <li>
+              Release preparation, independent manifests, and read-only replay
+              protect the production history before activation.
+            </li>
+          </ul>
+        </section>
+        <section>
+          <p class="eyebrow">Current state</p>
+          <h2>Operational, with evolution kept explicit</h2>
+          <p>
+            The private dashboard runs the activated Workflow V2.1 release.
+            Public documentation reports successful zero-call, zero-write
+            replay verification. A successor schema transition and durable
+            asynchronous runner remain active roadmap work.
+          </p>
+        </section>
+        <section>
+          <p class="eyebrow">Privacy</p>
+          <h2>Document the system, not the household</h2>
+          <p>
+            The public review contains architecture and operational metadata
+            only. It deliberately excludes balances, account identifiers,
+            transaction descriptions, credentials, tokens, and private access
+            details.
+          </p>
+        </section>
+      </div>
+      <aside class="case-aside">
+        <div>
+          <span>Role</span>
+          <strong>Product owner & engineer</strong>
+        </div>
+        <div>
+          <span>Principles</span>
+          <strong>Local-first, evidence-led, fail-visible</strong>
+        </div>
+        <div>
+          <span>Focus</span>
+          <strong>Data integrity, release safety, privacy</strong>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

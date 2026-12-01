@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { experience } from "../data/resume";
+---
+
+<BaseLayout
+  title="Experience"
+  description="Mayank Bansal's engineering experience across LinkedIn Payments and Samsung R&D."
+>
+  <section class="page-hero">
+    <div class="shell narrow">
+      <p class="eyebrow">Experience</p>
+      <h1>Engineering across product and platform boundaries</h1>
+      <p class="lede">
+        A career shaped by systems where integration details, compliance,
+        reliability, and end-user experience cannot be separated.
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="shell experience-list">
+      {experience.map((item) => (
+        <article class="experience-item">
+          <header>
+            <div>
+              <p class="eyebrow">{item.location}</p>
+              <h2>{item.company}</h2>
+            </div>
+          </header>
+          <div class="experience-roles">
+            {item.roles.map((role) => (
+              <section>
+                <div class="resume-role-heading">
+                  <h3>{role.title}</h3>
+                  <time>{role.period}</time>
+                </div>
+                <ul class="feature-list">
+                  {role.bullets.map((bullet) => <li>{bullet}</li>)}
+                </ul>
+                <ul class="tag-list" aria-label={`${role.title} skills`}>
+                  {role.skills.map((skill) => <li>{skill}</li>)}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

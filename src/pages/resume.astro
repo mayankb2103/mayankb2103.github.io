@@ -1,0 +1,137 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  awards,
+  certifications,
+  education,
+  experience,
+  profile,
+} from "../data/resume";
+---
+
+<BaseLayout
+  title="Resume"
+  description="Live resume for Mayank Bansal, senior software engineer with experience at LinkedIn and Samsung R&D Institute."
+>
+  <section class="page-hero">
+    <div class="shell narrow">
+      <p class="eyebrow">Live resume</p>
+      <h1>{profile.name}</h1>
+      <p class="lede">
+        Senior software engineer focused on reliable platforms, payments,
+        compliance, automation, and AI-enabled product systems.
+      </p>
+      <div class="button-row no-print">
+        <a class="button primary" href="/resume.pdf" download>Download PDF</a>
+        <a class="button secondary" href="/resume.pdf" target="_blank">
+          Open print view
+        </a>
+      </div>
+      <p class="source-note">
+        The private Overleaf LaTeX project remains canonical. This live version
+        mirrors its latest reviewed PDF export.
+      </p>
+    </div>
+  </section>
+
+  <article class="shell resume-layout">
+    <div class="resume-main">
+      <section class="resume-section">
+        <h2>Experience</h2>
+        {experience.map((item) => (
+          <div class="resume-company">
+            <div class="resume-company-heading">
+              <h3>{item.company}</h3>
+              <span>{item.location}</span>
+            </div>
+            {item.roles.map((role) => (
+              <div class="resume-role">
+                <div class="resume-role-heading">
+                  <h4>{role.title}</h4>
+                  <time>{role.period}</time>
+                </div>
+                <ul>
+                  {role.bullets.map((bullet) => <li>{bullet}</li>)}
+                </ul>
+                <p class="skill-line">{role.skills.join(" · ")}</p>
+              </div>
+            ))}
+          </div>
+        ))}
+      </section>
+
+      <section class="resume-section">
+        <h2>Projects & internships</h2>
+        <div class="resume-role">
+          <div class="resume-role-heading">
+            <h3>Pedestrian Tracking · IIT Delhi</h3>
+            <time>Jul 2017 - May 2018</time>
+          </div>
+          <ul>
+            <li>
+              Directed a team of 12 to create a pedestrian detection and
+              tracking dataset on real Indian roads and optimize Faster R-CNN.
+            </li>
+          </ul>
+        </div>
+        <div class="resume-role">
+          <div class="resume-role-heading">
+            <h3>Software Engineer Intern · Samsung R&D Institute</h3>
+            <time>May 2017 - Jul 2017</time>
+          </div>
+          <ul>
+            <li>
+              Prototyped single-camera hand-gesture recognition for in-vehicle
+              videos using temporal HOG and an SVM classifier.
+            </li>
+            <li>Awarded a pre-placement offer for exemplary performance.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="resume-section">
+        <h2>Publication</h2>
+        <p>
+          Bansal, M. et al. (2020). <em>Method and Apparatus for Interrupt
+          Detection.</em> US Patent 20200333875A1.
+        </p>
+      </section>
+
+      <section class="resume-section">
+        <h2>Volunteering</h2>
+        <div class="resume-role-heading">
+          <h3>Deep Learning Bootcamp Instructor · IIT Delhi</h3>
+          <time>Dec 2017 - Jan 2018</time>
+        </div>
+        <p>
+          Designed and led a 15-day machine-learning bootcamp for 12+ interns,
+          covering foundational methods, CNNs, LSTMs, and practical labs using
+          TensorFlow, Keras, and OpenCV.
+        </p>
+      </section>
+    </div>
+
+    <aside class="resume-sidebar">
+      <section>
+        <h2>Contact</h2>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a href={profile.linkedin}>LinkedIn</a>
+        <a href={profile.github}>GitHub</a>
+      </section>
+      <section>
+        <h2>Education</h2>
+        <strong>{education.degree}</strong>
+        <p>{education.school}</p>
+        <p>{education.period} · {education.detail}</p>
+      </section>
+      <section>
+        <h2>Honors</h2>
+        <ul>{awards.map((award) => <li>{award}</li>)}</ul>
+      </section>
+      <section>
+        <h2>Certifications</h2>
+        <ul>{certifications.map((item) => <li>{item}</li>)}</ul>
+      </section>
+    </aside>
+  </article>
+</BaseLayout>
